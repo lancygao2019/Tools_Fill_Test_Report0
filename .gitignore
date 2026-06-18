@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.bak
+*.docx
+run_and_report.config
