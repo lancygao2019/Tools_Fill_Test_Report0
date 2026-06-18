@@ -1,0 +1,35 @@
+# Copy this file to run_and_report.config and edit values for your environment.
+# Do NOT commit run_and_report.config if it contains passwords.
+
+# --- Remote Linux test server (SSH) ---
+REMOTE_USER=kilaruh
+REMOTE_HOST=lnxwks009
+REMOTE_TEST_DIR=/work/Dune_wifi_test/dune/src/test
+
+# --- pytest options (from your WPS_3rd.txt log) ---
+TARGET_IP=15.84.9.12
+TEST_MODULE=tests/network/wifi/test_station.py
+PLATFORM=Engine
+TIMEOUT=600
+LOG_CLI_LEVEL=DEBUG
+
+# OpenWRT AP credentials (used by dpytest on the remote server)
+OPENWRT_SSH_USER=root
+# Set password via environment variable before running:
+#   Windows CMD:  set OPENWRT_SSH_PASSWORD=your_password
+#   PowerShell:   $env:OPENWRT_SSH_PASSWORD = "your_password"
+#   Git Bash:     export OPENWRT_SSH_PASSWORD=your_password
+
+# --- Local report files (Windows, same folder as scripts) ---
+LOG_FILE=WPS_3rd.txt
+EXCEL_FILE=WLGitHubTests_drop44_0614.xlsx
+RUN_NAME=3rd
+
+# Optional: write filled Excel to a separate file (leave empty to overwrite EXCEL_FILE)
+OUTPUT_EXCEL=
+
+# Optional: custom report path (leave empty for default .docx name)
+OUTPUT_REPORT=
+
+# Remote temp directory for log during test run
+REMOTE_LOG_DIR=/tmp/wl_test_logs
